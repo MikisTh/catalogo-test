@@ -6,208 +6,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
-:root{
-  --primary:#d32f2f;
-  --success:#25d366;
-  --dark:#222;
-}
-
-body{
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:#f4f4f4;
-}
-
-header{
-  background:var(--primary);
-  color:#fff;
-  text-align:center;
-  padding:20px;
-}
-
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:20px;
-}
-
-.search{
-  margin:20px 0;
-}
-
-.search input{
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid #ccc;
-}
-
-h2{
-  margin:40px 0 15px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-
-.card{
-  background:#fff;
-  border-radius:10px;
-  box-shadow:0 4px 8px rgba(0,0,0,.1);
-  overflow:hidden;
-  transition:.2s;
-}
-
-.card:hover{
-  transform:scale(1.02);
-}
-
-.card img{
-  width:100%;
-  height:160px;
-  object-fit:cover;
-}
-
-.card-content{
-  padding:15px;
-}
-
-.price{
-  color:#2e7d32;
-  font-weight:bold;
-}
-
-button{
-  width:100%;
-  padding:10px;
-  border:none;
-  border-radius:6px;
-  background:var(--success);
-  color:#fff;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-button:hover{opacity:.9}
-
-#cart{
-  background:#fff;
-  padding:20px;
-  border-radius:10px;
-  box-shadow:0 4px 8px rgba(0,0,0,.1);
-  margin-top:40px;
-}
-
-.cart-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:8px;
-}
-
-.cart-controls button{
-  width:auto;
-  padding:4px 8px;
-  margin:0 3px;
-}
-
-.total{
-  font-size:18px;
-  margin-top:10px;
-}
-
-footer{
-  background:var(--dark);
-  color:#fff;
-  text-align:center;
-  padding:15px;
-  margin-top:40px;
-}
-
-/* Botão WhatsApp flutuante */
-.whats{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  background:var(--success);
-  color:#fff;
-  border-radius:50%;
-  width:60px;
-  height:60px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:30px;
-  cursor:pointer;
-  box-shadow:0 4px 8px rgba(0,0,0,.3);
-}
+:root{--primary:#d32f2f;--success:#25d366;--dark:#222;}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4}
+header{background:var(--primary);color:#fff;text-align:center;padding:20px}
+.container{max-width:1200px;margin:auto;padding:20px}
+.search input{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc}
+h2{margin:40px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,.1);overflow:hidden;transition:.2s}
+.card:hover{transform:scale(1.02)}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-content{padding:15px}
+.price{color:#2e7d32;font-weight:bold}
+button{width:100%;padding:10px;border:none;border-radius:6px;background:var(--success);color:#fff;font-weight:bold;cursor:pointer}
+#cart{background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 8px rgba(0,0,0,.1);margin-top:40px}
+.cart-item{display:flex;justify-content:space-between;margin-bottom:6px}
+.cart-item button{width:auto;padding:4px 8px}
+footer{background:var(--dark);color:#fff;text-align:center;padding:15px;margin-top:40px}
+.whats{position:fixed;right:20px;bottom:20px;background:var(--success);color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>🍔 Lanchonete do Mikis</h1>
-  <p>Monte seu pedido e envie pelo WhatsApp</p>
+<h1>🍔 Lanchonete do Mikis</h1>
+<p>Monte seu pedido e envie pelo WhatsApp</p>
 </header>
 
 <div class="container">
 
 <div class="search">
-  <input type="text" id="search" placeholder="🔎 Buscar produto...">
+<input id="search" placeholder="🔎 Buscar produto...">
 </div>
 
 <div id="catalog"></div>
 
 <div id="cart">
-  <h2>🛒 Carrinho</h2>
-  <div id="items"></div>
-  <p>Entrega: R$ <span id="delivery">5</span></p>
-  <p class="total"><strong>Total: R$ <span id="total">0</span></strong></p>
-  <button onclick="sendWhats()">Enviar Pedido</button>
+<h2>🛒 Carrinho</h2>
+<div id="items"></div>
+<p>Entrega: R$ 5</p>
+<p><strong>Total: R$ <span id="total">0</span></strong></p>
+<button onclick="sendWhats()">Enviar Pedido</button>
 </div>
 
 </div>
 
 <div class="whats" onclick="sendWhats()">💬</div>
 
-<footer>
-  <p>© 2026 - Lanchonete do Mikis</p>
-</footer>
+<footer>© 2026 - Lanchonete do Mikis</footer>
 
 <script>
-const deliveryFee = 5;
+const deliveryFee=5;
 
-const products = [
-  {cat:'Lanches', name:'X-Burger', price:12, img:'https://images.unsplash.com/photo-1550547660-d9450f859349'},
-  {cat:'Lanches', name:'X-Bacon', price:16, img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd'},
-  {cat:'Lanches', name:'X-Tudo', price:20, img:'https://images.unsplash.com/photo-1551782450-a2132b4ba21d'},
-  {cat:'Hot Dogs', name:'Hot Dog Simples', price:8, img:'https://images.unsplash.com/photo-1594007654729-407eedc4be43'},
-  {cat:'Hot Dogs', name:'Hot Dog Completo', price:12, img:'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56'},
-  {cat:'Bebidas', name:'Refrigerante', price:5, img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699'},
-  {cat:'Bebidas', name:'Suco Natural', price:6, img:'https://images.unsplash.com/photo-1551024709-8f23befc6cf7'},
-  {cat:'Sobremesas', name:'Bolo', price:6, img:'https://images.unsplash.com/photo-1541976076758-347942db197b'},
-  {cat:'Sobremesas', name:'Brigadeiro', price:3, img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e'}
+const products=[
+/* LANCHES (10) */
+{cat:'Lanches',name:'X-Burger',price:12,img:'https://images.unsplash.com/photo-1550547660-d9450f859349'},
+{cat:'Lanches',name:'X-Salada',price:14,img:'https://images.unsplash.com/photo-1586190848861-99aa4a171e90'},
+{cat:'Lanches',name:'X-Bacon',price:16,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd'},
+{cat:'Lanches',name:'X-Tudo',price:20,img:'https://images.unsplash.com/photo-1551782450-a2132b4ba21d'},
+{cat:'Lanches',name:'X-Frango',price:15,img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086'},
+{cat:'Lanches',name:'X-Calabresa',price:15,img:'https://images.unsplash.com/photo-1599021456807-25db0f974333'},
+{cat:'Lanches',name:'X-Egg',price:14,img:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa'},
+{cat:'Lanches',name:'X-Duplo',price:22,img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add'},
+{cat:'Lanches',name:'Cheeseburger',price:13,img:'https://images.unsplash.com/photo-1550317138-10000687a72b'},
+{cat:'Lanches',name:'Hambúrguer Artesanal',price:25,img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086'},
+
+/* HOT DOGS (5) */
+{cat:'Hot Dogs',name:'Hot Dog Simples',price:8,img:'https://images.unsplash.com/photo-1594007654729-407eedc4be43'},
+{cat:'Hot Dogs',name:'Hot Dog Completo',price:12,img:'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56'},
+{cat:'Hot Dogs',name:'Hot Dog Bacon',price:14,img:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa'},
+{cat:'Hot Dogs',name:'Hot Dog Duplo',price:16,img:'https://images.unsplash.com/photo-1627308595229-7830a5c91f9f'},
+{cat:'Hot Dogs',name:'Hot Dog Especial',price:18,img:'https://images.unsplash.com/photo-1604908554265-e477cbb77f48'},
+
+/* BEBIDAS (8) */
+{cat:'Bebidas',name:'Refrigerante Lata',price:5,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699'},
+{cat:'Bebidas',name:'Refrigerante 2L',price:10,img:'https://images.unsplash.com/photo-1598033129183-c4f50c736f10'},
+{cat:'Bebidas',name:'Suco Natural',price:6,img:'https://images.unsplash.com/photo-1551024709-8f23befc6cf7'},
+{cat:'Bebidas',name:'Vitamina',price:7,img:'https://images.unsplash.com/photo-1613478223719-2ab802602423'},
+{cat:'Bebidas',name:'Água',price:3,img:'https://images.unsplash.com/photo-1502741338009-cac2772e18bc'},
+{cat:'Bebidas',name:'Café',price:4,img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93'},
+{cat:'Bebidas',name:'Milk Shake',price:12,img:'https://images.unsplash.com/photo-1577801599718-f4e3ad3fc794'},
+{cat:'Bebidas',name:'Energético',price:10,img:'https://images.unsplash.com/photo-1622543925917-763c34d1a86e'},
+
+/* SOBREMESAS (7) */
+{cat:'Sobremesas',name:'Bolo',price:6,img:'https://images.unsplash.com/photo-1541976076758-347942db197b'},
+{cat:'Sobremesas',name:'Brigadeiro',price:3,img:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e'},
+{cat:'Sobremesas',name:'Pudim',price:5,img:'https://images.unsplash.com/photo-1505253216365-7b7d1a9ed7e8'},
+{cat:'Sobremesas',name:'Sorvete',price:7,img:'https://images.unsplash.com/photo-1497034825429-c343d7c6a68f'},
+{cat:'Sobremesas',name:'Brownie',price:8,img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c'},
+{cat:'Sobremesas',name:'Torta',price:9,img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587'},
+{cat:'Sobremesas',name:'Açaí',price:10,img:'https://images.unsplash.com/photo-1592928307031-3c20a7b2e86a'}
 ];
 
-let cart = JSON.parse(localStorage.getItem('cart')) || {};
+let cart=JSON.parse(localStorage.getItem('cart'))||{};
 
 function renderCatalog(filter=''){
-  const catalog = document.getElementById('catalog');
+  const catalog=document.getElementById('catalog');
   catalog.innerHTML='';
-  const cats = [...new Set(products.map(p=>p.cat))];
-
-  cats.forEach(cat=>{
-    const section = document.createElement('section');
-    section.innerHTML = `<h2>${cat}</h2><div class="grid"></div>`;
-    const grid = section.querySelector('.grid');
-
-    products
-      .filter(p=>p.cat===cat && p.name.toLowerCase().includes(filter))
+  [...new Set(products.map(p=>p.cat))].forEach(cat=>{
+    const sec=document.createElement('section');
+    sec.innerHTML=`<h2>${cat}</h2><div class="grid"></div>`;
+    const grid=sec.querySelector('.grid');
+    products.filter(p=>p.cat===cat && p.name.toLowerCase().includes(filter))
       .forEach(p=>{
-        grid.innerHTML += `
+        grid.innerHTML+=`
         <div class="card">
           <img src="${p.img}">
           <div class="card-content">
@@ -217,61 +120,43 @@ function renderCatalog(filter=''){
           </div>
         </div>`;
       });
-
-    catalog.appendChild(section);
+    catalog.appendChild(sec);
   });
 }
 
-function add(name, price){
-  cart[name] = cart[name] ? {...cart[name], qty:cart[name].qty+1} : {price, qty:1};
-  save();
-}
-
-function remove(name){
-  if(cart[name].qty>1) cart[name].qty--;
-  else delete cart[name];
-  save();
-}
-
-function save(){
-  localStorage.setItem('cart', JSON.stringify(cart));
-  renderCart();
-}
+function add(n,p){cart[n]?cart[n].qty++:cart[n]={price:p,qty:1};save()}
+function remove(n){cart[n].qty>1?cart[n].qty--:delete cart[n];save()}
+function save(){localStorage.setItem('cart',JSON.stringify(cart));renderCart()}
 
 function renderCart(){
-  const items = document.getElementById('items');
+  let total=deliveryFee;
+  const items=document.getElementById('items');
   items.innerHTML='';
-  let total = deliveryFee;
-
   Object.keys(cart).forEach(i=>{
-    total += cart[i].price * cart[i].qty;
-    items.innerHTML += `
-      <div class="cart-item">
-        <span>${cart[i].qty}x ${i}</span>
-        <div class="cart-controls">
-          <button onclick="add('${i}',${cart[i].price})">+</button>
-          <button onclick="remove('${i}')">−</button>
-        </div>
-      </div>`;
+    total+=cart[i].price*cart[i].qty;
+    items.innerHTML+=`
+    <div class="cart-item">
+      <span>${cart[i].qty}x ${i}</span>
+      <div>
+        <button onclick="add('${i}',${cart[i].price})">+</button>
+        <button onclick="remove('${i}')">−</button>
+      </div>
+    </div>`;
   });
-
-  document.getElementById('total').innerText = total;
+  document.getElementById('total').innerText=total;
 }
 
 function sendWhats(){
-  if(!Object.keys(cart).length) return alert('Carrinho vazio!');
+  if(!Object.keys(cart).length)return alert('Carrinho vazio');
   let msg='Pedido:%0A';
-  Object.keys(cart).forEach(i=>{
-    msg+=`${cart[i].qty}x ${i}%0A`;
-  });
+  Object.keys(cart).forEach(i=>msg+=`${cart[i].qty}x ${i}%0A`);
   msg+=`%0AEntrega: R$ ${deliveryFee}%0ATotal: R$ ${document.getElementById('total').innerText}`;
   window.open('https://wa.me/5599999999999?text='+msg);
 }
 
-document.getElementById('search').oninput = e => renderCatalog(e.target.value.toLowerCase());
+document.getElementById('search').oninput=e=>renderCatalog(e.target.value.toLowerCase());
 
-renderCatalog();
-renderCart();
+renderCatalog();renderCart();
 </script>
 
 </body>
